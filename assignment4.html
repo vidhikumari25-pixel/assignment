@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    const quizQuestions = [
+    {
+        question: "What does HTML stand for?",
+        answer: "hypertext markup language"
+    },
+    {
+        question: "Where is Charminar located?",
+        answer: "Hyderabad"
+    },
+    {
+        question: "Is JavaScript case-sensitive?",
+        answer: "Yes"
+    },
+    {
+        question: "What is Nani fan given name?",
+        answer: "Natural Star"
+    },
+    {
+        question: "Which movie of Nani is most famous?",
+        answer: "Eega"
+    }
+    ];
+    function runQuiz(){
+        let score=0;
+        for (let i = 0; i < quizQuestions.length; i++){
+            const userAnswer = prompt(`Question ${i + 1} of ${quizQuestions.length}:\n${quizQuestions[i].question}`)
+            if (userAnswer === null){
+                alert("Quiz cancelled!");
+                return;
+            }
+            const normalizedInput = userAnswer.toLowerCase().trim();
+            const correctAnswer = quizQuestions[i].answer.toLowerCase().trim();
+            if (normalizedInput === correctAnswer){
+                score++;
+                alert("Correct! Well done.");
+            }else{
+                alert(`Wrong! The correct answer is: ${quizQuestions[i].answer}`);
+            }
+        }
+        alert(`Quiz Complete!\nYour final score is ${score} out of ${quizQuestions.length}.`)
+    }
+    runQuiz();
+    </script>
+</body>
+</html>
